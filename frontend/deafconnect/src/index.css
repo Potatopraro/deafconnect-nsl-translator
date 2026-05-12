@@ -1,0 +1,78 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-white bg-surface-900;
+    margin: 0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
+
+  /* Range input styling */
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    @apply h-1.5 rounded-full bg-surface-600;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    @apply w-4 h-4 rounded-full bg-brand-400 mt-[-3.5px] cursor-pointer border-2 border-surface-900;
+    box-shadow: 0 0 0 2px rgba(22,157,120,0.3);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    @apply w-4 h-4 rounded-full bg-brand-400 border-2 border-surface-900 cursor-pointer;
+  }
+}
+
+@layer utilities {
+  /* Shimmer for skeleton screens */
+  .animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  /* Wave bars (audio playing indicator) */
+  .animate-wave {
+    animation: wave 1.2s ease-in-out infinite;
+  }
+}
+
+/* High contrast overrides */
+.contrast-125 * {
+  --tw-text-opacity: 1 !important;
+}

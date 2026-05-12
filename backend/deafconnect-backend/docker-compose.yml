@@ -1,0 +1,62 @@
+# docker-compose.yml
+# Runs DeafConnect backend + optional Nginx reverse proxy.
+#
+# Usage:
+#   docker compose up --build
+#   docker compose up --build -d   (detached)
+
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: deafconnect-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Persist generated audio files across restarts
+      - audio_data:/app/static/audio
+      # Persist logs
+      - log_data:/app/logs
+      # Mount custom NSL model weights (read-only)
+      - ./models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - deafconnect_net
+
+  # ── Optional: Nginx reverse proxy ──────────────────────────────────────────
+  # Uncomment to expose the API on port 80 with proper headers.
+  #
+  # nginx:
+  #   image: nginx:alpine
+  #   container_name: deafconnect-nginx
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #   depends_on:
+  #     - backend
+  #   networks:
+  #     - deafconnect_net
+
+volumes:
+  audio_data:
+    driver: local
+  log_data:
+    driver: local
+
+networks:
+  deafconnect_net:
+    driver: bridge
