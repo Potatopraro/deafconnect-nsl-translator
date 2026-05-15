@@ -42,17 +42,30 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onLogout }) 
         borderBottom: '1px solid rgba(0,255,136,0.2)',
         marginBottom: '20px'
       }}>
-        <div style={{ fontSize: '48px', marginBottom: '10px' }}>🇳🇬</div>
+        <img 
+          src="/src/images/logo.png" 
+          alt="Akaleta Logo" 
+          style={{
+            width: '80px',
+            height: '80px',
+            marginBottom: '15px',
+            borderRadius: '50%',
+            border: '2px solid #00ff88',
+            boxShadow: '0 0 20px rgba(0,255,136,0.3)',
+            objectFit: 'cover'
+          }}
+        />
         <h2 style={{ 
           color: '#00ff88', 
-          margin: 0, 
+          margin: '10px 0 0',
           fontSize: '20px',
+          letterSpacing: '2px',
           textShadow: '0 0 10px rgba(0,255,136,0.5)'
         }}>
-          DeafConnect
+          AKALETA
         </h2>
         <p style={{ color: '#4a8a4a', fontSize: '11px', marginTop: '5px' }}>
-          NSL Translator Pro
+          Nigerian Sign Language
         </p>
       </div>
 

@@ -1,117 +1,64 @@
-# DeafConnect — NSL Translation & AI Chatbot
+\# Akaleta - Nigerian Sign Language Translator 🇳🇬
 
-A production-ready React + TypeScript + TailwindCSS application for Nigerian Sign Language (NSL) translation and AI-powered conversation.
 
-## Features
 
-- 📷 **Live Camera Module** — react-webcam with front/back switching, torch toggle, and real-time hand landmark overlay
-- 🤲 **MediaPipe Hands** — Real-time hand skeleton drawn on canvas via CDN (falls back to guide-box overlay)
-- 🔤 **Translation Mode** — Capture a sign frame → send to backend → receive text + audio
-- 💬 **AI Chatbot Mode** — Type or sign-to-text chat with the AI, auto-spoken replies
-- 🔊 **Web Speech API** — Voice selector, volume slider, rate slider, re-speak button
-- ♿ **Accessibility** — High contrast mode, keyboard navigation, semantic HTML
-- 📱 **Responsive** — Works on mobile, tablet, desktop
-- 🎨 **Glassmorphism health-tech aesthetic** — Deep teal/green palette, custom fonts, mesh gradients
+An AI-powered web application that translates Nigerian Sign Language (NSL) to text and speech, featuring a real-time camera interface and AI chatbot.
 
-## Tech Stack
 
-| Layer | Library |
-|---|---|
-| Framework | React 18 + TypeScript |
-| Bundler | Vite 5 |
-| Styling | TailwindCSS 3 |
-| State | Zustand |
-| Camera | react-webcam |
-| Hand Tracking | MediaPipe Hands (CDN) |
-| Audio | Web Speech API |
-| Icons | lucide-react |
 
-## Quick Start
+\## Features
 
-```bash
-# Install dependencies
-npm install
+\- 🔐 User authentication
 
-# Copy env file and configure
-cp .env.example .env
+\- 📸 Real-time sign language capture via camera
 
-# Start dev server (mock API enabled by default)
-npm run dev
-```
+\- 🤟 NSL to text and speech translation
 
-Open http://localhost:3000
+\- 💬 AI chatbot with text and sign-to-chat input
 
-## Environment Variables
+\- 📖 Step-by-step instructions
 
-| Variable | Default | Description |
-|---|---|---|
-| `VITE_USE_MOCK` | `true` | Use built-in mock API (no backend needed) |
-| `VITE_API_BASE_URL` | `http://localhost:8000` | Your backend URL |
+\- ⚙️ Customizable settings
 
-## Backend API Contract
+\- 🎨 Neon Dark Jungle Green theme
 
-### POST `/api/translate`
-```
-Content-Type: multipart/form-data
-Body: { image: <Blob> }
 
-Response: {
-  text: string        // e.g. "Hello"
-  audio_url?: string  // optional: "/audio/hello.mp3"
-  confidence?: number // optional: 0.0–1.0
-}
-```
 
-### POST `/api/chat`
-```
-Content-Type: application/json
-Body: { message: string }
+\## Tech Stack
 
-Response: {
-  reply: string       // AI response text
-  audio_url?: string  // optional audio
-}
-```
+\- \*\*Frontend:\*\* React, TypeScript, Vite
 
-## Project Structure
+\- \*\*Backend:\*\* Python FastAPI
 
-```
-src/
-├── components/
-│   ├── Camera.tsx          # Webcam + canvas landmark overlay
-│   ├── ChatWindow.tsx      # Chat history + input + sign-to-chat
-│   ├── TranslationPanel.tsx # NSL translation UI
-│   ├── AudioPlayer.tsx     # Voice/volume/rate controls
-│   └── ErrorToast.tsx      # Global error notifications
-├── hooks/
-│   ├── useAudio.ts         # Web Speech API hook
-│   └── useHandLandmarks.ts # MediaPipe Hands + fallback overlay
-├── services/
-│   └── api.ts              # fetch wrappers + mock stubs
-├── store/
-│   └── appStore.ts         # Zustand global state
-├── types/
-│   └── index.ts            # TypeScript interfaces
-├── App.tsx                 # Root layout + mode selector + header
-├── main.tsx
-└── index.css
-```
+\- \*\*AI:\*\* PyTorch, YOLOv5
 
-## Deploying
 
-```bash
-npm run build
-# Output in dist/ — deploy to any static host (Vercel, Netlify, etc.)
-# Point your backend proxy to VITE_API_BASE_URL
-```
 
-## Accessibility Notes
+\## About the Name
 
-- Toggle **High Contrast** mode via the ◑ button in the header
-- Toggle **Dark/Light** mode via the ☀/🌙 button
-- All interactive elements are keyboard-accessible
-- Live camera is labelled with `LIVE` indicator for screen readers
+\*\*Akaleta\*\* - A unique name representing Nigerian Sign Language translation, bridging communication between the deaf and hearing communities.
 
-## License
 
-MIT
+
+\## How to Run Locally
+
+1\. Start backend: `cd backend \&\& python main.py`
+
+2\. Start frontend: `cd frontend \&\& npm run dev`
+
+3\. Open browser to `http://localhost:5173`
+
+
+
+\## Live Demo
+
+\[Coming soon after deployment]
+
+
+
+\## Credits
+
+\- Nigerian Sign Language Dataset by Steven Kolawole and team
+
+\- Built for the deaf and hard-of-hearing community in Nigeria
+

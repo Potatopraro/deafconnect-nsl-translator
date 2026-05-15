@@ -71,10 +71,10 @@ const Login: React.FC = () => {
             fontSize: '32px',
             textShadow: '0 0 15px rgba(0,255,136,0.5)'
           }}>
-            DeafConnect
+            Akaleta
           </h1>
           <p style={{ color: '#8aa88a', margin: 0, fontSize: '14px' }}>
-            Nigerian Sign Language Translator Pro
+            Akaleta-Nigerian Sign Language Translator
           </p>
         </div>
         
